@@ -5,7 +5,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-
+    
+    # 모든 구성 요소들을 하나의 컨테이너에서 실행하겠다.
+    # 웹서더 등은 리엑트 구성, 한글화 잘 구성, UI/UX 개선
     command: standalone
 
     ports:
@@ -13,12 +15,17 @@ services:
 
     environment:
       AIRFLOW_HOME: /opt/airflow
+      # DAG 예제 미제공
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # 서울 시간대로 설정
       AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Seoul
+      # 내부 데이터베이스 (메타 저장하는) -> SQLite 구성
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
 
     volumes:
+      # 볼륨 마운트 (도커 엔진 내부에 위치)
       - airflow-data:/opt/airflow
+      # 바인드 마운트 (호스트 pc와 공유, dag의 위치)
       - ./dags:/opt/airflow/dags:ro
 
 volumes:
