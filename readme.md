@@ -27,3 +27,12 @@ http://localhost:8080
 ```
     pip install apache-airflow-providers-amazon boto3>=1.35
 ```
+
+# 버전별 특징
+- Task 구성법
+    - airflow 1.x : 
+        - task 구성은 `오퍼레이터` 중심 => task 생성
+    - airflow 2.x : 
+        - `task flow` 중심으로 오퍼레이터 구성 @task 등장, 하이브리드(@task, operator) => task 생성
+    - airflow 3.x : 
+        - task flow `sdk` 중심으로 API 개편, 진입로 일원화 됨, 하이브리드(@task, operator) => task 생성
