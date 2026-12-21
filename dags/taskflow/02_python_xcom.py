@@ -31,16 +31,14 @@ def basic_bash():
     # 2-1. Task 정의 - taskflow 사용
     @task(task_id="extract_task")
     def _extract():
+        # @task로 정의된 함수에서 반환 => xcom 공간(스토리지)에 기록됨
         return "추출한 데이터를 xcom에 게시"
     @task(task_id="transform_task")
     def _transform( data ):
+        # xcom의 게시됨 정보는 특정 ti의 반환값을 [v]직접 넣거나, 참조하여
         print(f"transform: { data }")
 
-    # 2-2. task 생성
-    extract = _extract()
-    transform = _transform()
-
-    # 2-3. 의존성 부여, task 실행 순서 정의
+    # 2-2. 의존성 부여, task 실행 순서 정의
     data = _extract()
     _transform( data ) # _extract() ti가 xcom에 게시된 내용을 _transform() ti에게 전달하겠다
 
