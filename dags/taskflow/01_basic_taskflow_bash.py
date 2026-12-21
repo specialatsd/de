@@ -18,7 +18,7 @@ defalut_args = {
 
 # 2. dag 정의
 @dag(
-     dag_id         = "02_basic_taskflow_bash", 
+     dag_id         = "01_basic_taskflow_bash", 
      description    = "taskflow 기반 구성", 
      default_args   = defalut_args,
      schedule       = "@daily",        
