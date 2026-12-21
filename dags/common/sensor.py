@@ -15,3 +15,29 @@ CREATE TABLE IF NOT EXISTS sensor_readings (
     UNIQUE KEY uq_sensor_timestamp (sensor_id, timestamp)
 );
 """
+
+from datetime import timezone
+
+# Extract 전용 함수
+def extract_rows( context ):
+    # 센서데이터를 수집한 시간을 ti의 실행시간 등 활용
+    # 논리날짜 없으면 dag_run 시작일 시간
+    base        = context.get("logical_date") or context[ "dag_run" ].start_date
+    # 기준시간 => UTC 변환 => MYSQL용 DATETIME 문자열 포멧팅
+    timestamp   = base.astimezone(timezone).strftime("%Y-%m-%d %H:%M:%S")
+    # 더미데이터 (팩토리 내 3개 센서 데이터를 한번에 구성 -> 반환, 더미)
+    rows = [
+        {
+            "sensor_id":    "oven-sonsor-01"
+            "timestamp":    timestamp,
+        },
+        {
+            "sensor_id":    "oven-sonsor-02"
+            "timestamp":    timestamp,
+        },
+        {
+            "sensor_id":    "oven-sonsor-03"
+            "timestamp":    timestamp,
+        }
+    ]
+    return rows
