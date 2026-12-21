@@ -43,3 +43,4 @@ services:
 
 volumes:
   airflow-data:
+  mysql-db-volume:
