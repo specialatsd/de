@@ -58,7 +58,7 @@ def mysql_etl():
 
     # # 3-3. TASK 의존성(수행순서)
     # # create_table >> extract() >> transform() >> load()
-    create_tabble >> raw
+    create_table >> raw
 
 
 # 4. DAG 생성
