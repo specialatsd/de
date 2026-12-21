@@ -28,7 +28,7 @@ defalut_args = {
      description    = "Bash 오퍼레이터 실행, 오퍼레이터 패턴 확인, task간 의존성", # dag 설명
      default_args   = defalut_args,
      schedule       = "@daily",        # DAG 실행 스케줄, cron 표현식 구성 가능, 정의된 문자열
-     start_date     = pendulum.datetime(2026, 12, 20, tz="Asia/seoul"), # 현재 기준에서 과거이므로, 무조건 실행 x
+     start_date     = pendulum.datetime(2026, 12, 21, tz="Asia/Seoul"), # 현재 기준에서 과거이므로, 무조건 실행 x
      catchup        = False,           # 스케줄러 시작일 이후 누락된 스케줄을 자동 소급 실행 x
      tags           = ["bash", "basic", "operator"] # DAG 검색하기 위한 태그
 )
