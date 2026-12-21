@@ -26,18 +26,22 @@ def extract_rows( context ):
     # 기준시간 => UTC 변환 => MYSQL용 DATETIME 문자열 포멧팅
     timestamp   = base.astimezone(timezone).strftime("%Y-%m-%d %H:%M:%S")
     # 더미데이터 (팩토리 내 3개 센서 데이터를 한번에 구성 -> 반환, 더미)
+    # 섭씨 데이터만 구성 => transform에서 화씨 데이터를 처리
     rows = [
         {
             "sensor_id":    "oven-sonsor-01"
             "timestamp":    timestamp,
+            "temperature_c": 150.0
         },
         {
             "sensor_id":    "oven-sonsor-02"
             "timestamp":    timestamp,
+            "temperature_c": 145.0
         },
         {
             "sensor_id":    "oven-sonsor-03"
             "timestamp":    timestamp,
+            "temperature_c": 200.0
         }
     ]
     return rows
