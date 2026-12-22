@@ -120,3 +120,9 @@ def json_to_csv( json_path ):
 
     # 5. csv 경로 반환
     return str(csv_path)
+
+def load_csv( csv_path ):
+    # csv->df->list[dict]
+    rows = pd.read_csv(Path( csv_path )).to_dict("records")
+    # 디비 저장
+    load_rows( rows )
