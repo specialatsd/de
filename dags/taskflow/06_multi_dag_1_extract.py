@@ -30,10 +30,11 @@ def multi_dag_1_extract():
     # 3-1. extract 후 json으로 저장 후 경로 xcom 등록
     @task(task_id="extract")
         def extract():
+            c = get_current_context()
             # extract 처리
-            rows = extract_rows(get_current_context())
+            rows = extract_rows(c)
             # json 저장
-            path = save_json( rows )
+            path = save_json( rows, c )
             # 저장 경로 xcom 등록
             return path
 
