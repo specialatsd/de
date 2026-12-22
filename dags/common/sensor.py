@@ -88,6 +88,7 @@ def load_rows( rows ):
 from pathlib import Path
 import json
 import pandas as pd
+
 # 데이터 저장위치 지정. 컨테이너를 고려하여 위치 지정 -> 호스트PC와 공유되어 노출 됨
 DATA_DIR = Path("/opt/airflow/data") # data 폴더가 없으면 생성됨(즉시, 파일 생성 시 생성되거나)
 COLS     = ["sensor_id","timestamp","temperature_c","temperature_f"]
@@ -107,15 +108,15 @@ def json_to_csv( json_path ):
     json_path = Path( json_path )
     
     # 1. json_path 경로에 있는 json 파일 로드 => list[dict]
-    json.loads( json_path.read_text(encoding="utf-8") )
+    rows = json.loads( json_path.read_text(encoding="utf-8") )
     
     # 2. transform_rows()처리 : 화씨 세팅
     rows = transform_rows( rows )
     
     # 3. df로 구성 -> csv로 저장
     csv_path = json_path.with_suffix(".csv") # 확장자 교체
-    df = pd.DataFrame( rows, columns=COLS).to_csv( csv_path, index=False)
-    print( df )
+    pd.DataFrame( rows, columns=COLS).to_csv( csv_path, index=False )
+    # print( df )
 
     # 5. csv 경로 반환
     return str(csv_path)

@@ -35,15 +35,11 @@ def multi_dag_2_transform():
         json_path = context ['dag_run'].conf[ 'json_path' ]
         print(f"DAG1의 결과물이 저장된 경로 => {json_path}")
         # 2. 해당 경로에서 파일을 읽어서 로드 (json -> list[dict])
-        json_to_csv( json_path)
-
         # 3. 획득한 데이터를 변환처리(전처리) -> 화씨데이터 구성
         # return transform_rows( rows )
-        
         # 4. list[dict] -> csv 저장
-
         # 5. csv 경로 반환
-        return "csv경로(실버)"
+        return json_to_csv( json_path )
 
     csv_path = transform()
 
