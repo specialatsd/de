@@ -62,15 +62,15 @@ def load_rows( rows ):
     # 2. sql 구성
     # 짧은 시간에 중복데이터(키 기준)가 발생시 나중 데이터로 업데이트 처리 옵션 추가
     # 현재 구조상으로 절대 발생 안되고, 실제 상황에서 그럴 수 있다
-    slq = """
+    sql = """
         insert into sensor_readings
             (sensor_id, timestamp, temperature_c, temperature_f)
-        valuse
+        values
             (%s,%s,%s,%s)
         on duplicate key update temperature_c=%s, temperature_f=%s
     """
     # 3. 훅 준비
-    MySqlHook(mysql_conn_id="mysql_default")
+    hook = MySqlHook(mysql_conn_id="mysql_default")
     
     # 4. 데이터 삽입(db에 적재), 단순하게 구성, 3번 처리
     for row in rows:
