@@ -59,7 +59,10 @@ def init():
 def extract():
     # select * from demo_credit_users limit 3;
     hook = MySqlHook(mysql_conn_id=MYSQL_CONN_ID)
-    rows = hook.get_records("select * from demo_credit_users limit 3;")
+    # 쿼리 결과물 [{},{},...] 이면 베스트, 설정하거나 컨버전하거나
+    # 설정 : 대시보드>관리자>커넥션>mysql_default에 접속
+    # { "cursor": "DictCursor"} 추가 후 저장 => select 수행하면 데이터는 dict로 구성됨
+    rows = list(hook.get_records("select * from demo_credit_users limit 3;"))
     print( rows )
     return rows
     pass
