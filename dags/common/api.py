@@ -88,7 +88,7 @@ def load( results ):
     try:
         with conn.cursor() as cursor:
             sql     = (
-                "update demo_credit_users"
+                "update demo_credit_users "
                 "set credit_score=%s, grade=%s where user_id=%s"
             ) 
             # [ (값, 값, 값), (),...]
