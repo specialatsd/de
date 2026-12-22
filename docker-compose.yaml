@@ -40,6 +40,14 @@ services:
     volumes:
       - mysql-db-volume:/var/lib/mysql
     
+  # api server : 합성 고객 데이터에 대한 모의 평가 API 서버
+  ai-api-server:
+    build: ./api_server
+    container_name: airflow-ai-api-server
+    ports:
+      - "8000:8000"
+    networks:
+      - default
 
 volumes:
   airflow-data:
