@@ -20,6 +20,7 @@ from datetime import timezone
 
 # Extract 전용 함수
 def extract_rows( context ):
+    # 편의상 센서기기에서 발생한 시간으로 세팅 x => 실습상 task 가동 시간으로 임의 설정했음(연습)
     # 센서데이터를 수집한 시간을 ti의 실행시간 등 활용
     # 논리날짜 없으면 dag_run 시작일 시간
     base        = context.get("logical_date") or context[ "dag_run" ].start_date
@@ -44,4 +45,12 @@ def extract_rows( context ):
             "temperature_c": 200.0
         }
     ]
+    return rows
+
+def transform_rows( rows ):
+    # 섭씨 온도값 => 공식 => 화씨 온도값 계산 후 세팅
+    # 공식 : °F = (°C × 1.8) + 32, °C = (°F − 32) ÷ 1.8
+    for row in rows:
+        # 데이터 1개 추출
+        row["temperature_f"] =  (row["temperature_c"] * 1.8) + 32
     return rows
