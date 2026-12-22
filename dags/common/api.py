@@ -43,9 +43,25 @@ def init():
             , parameters=(user_id, income, loan_amt, income, loan_amt)
         )
     print('합성 고객 더미 데이터 입력 완료')
+    '''
+    # 도커에서 확인
+    mysql> select * from demo_credit_users;
+    +-----------+--------+----------+--------------+-------+---------------------+
+    | user_id   | income | loan_amt | credit_score | grade | updated_at          |
+    +-----------+--------+----------+--------------+-------+---------------------+
+    | demo-1001 |  10000 |     5000 |         NULL | NULL  | 2026-12-22 07:12:21 |
+    | demo-1002 |  35000 |    10000 |         NULL | NULL  | 2026-12-22 07:12:21 |
+    | demo-1003 |  70000 |    20000 |         NULL | NULL  | 2026-12-22 07:12:21 |
+    +-----------+--------+----------+--------------+-------+---------------------+
+    '''
     pass
-# 고객 정보 추출
+# 고객 정보 추출 -> 반환
 def extract():
+    # select * from demo_credit_users limit 3;
+    hook = MySqlHook(mysql_conn_id=MYSQL_CONN_ID)
+    rows = hook.get_records("select * from demo_credit_users limit 3;")
+    print( rows )
+    return rows
     pass
 # 신용평가 진행
 def transform( users ):
