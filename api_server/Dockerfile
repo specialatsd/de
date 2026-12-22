@@ -20,4 +20,4 @@ COPY main.py .
 # 데몬 구동 -> 서버 가동 (통상 uvicorn 사용)
 #CMD ["fastapi", "run", "app/main.py", "--port", "80"]
 # 포트는 기본값 8000번
-#CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]
