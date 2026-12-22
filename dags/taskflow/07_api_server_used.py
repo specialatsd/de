@@ -20,7 +20,7 @@ KST = pendulum.timezone("Asia/Seoul")
      schedule       = "@daily",        
      start_date     = pendulum.datetime(2026, 12, 21, tz=KST),
      catchup        = False,           
-     tags           = ["mulit", "dag"] # 수정 
+     tags           = ["api", "dag"] # 수정 
 )
 
 def api_server_used():
