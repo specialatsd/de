@@ -2,6 +2,7 @@
 from datetime import timedelta
 import pendulum
 from airflow.sdk import dag, task, get_current_context
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 
 
@@ -25,5 +26,9 @@ KST = pendulum.timezone("Asia/Seoul") # 한국 표준시
 )
 
 def multi_dag_2_transform():
+    # 3-1. transform 후 csv로 저장 후 경로 xcom 등록
+    
+    # 3-2. TriggerDagRunOperator를 이용하여 다음 DAG 가동
+    pass
 
 multi_dag_2_transform()
