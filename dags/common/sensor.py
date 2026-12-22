@@ -98,6 +98,6 @@ def save_json( rows, context ):
     # 디렉토리 구성
     path.parent.mkdir(parents=True, exist_ok=True)
     # 파일 생성
-    path.wirte_text( json.dumps(rows, indent=2), encoding="utf-8" )
+    path.write_text( json.dumps(rows, indent=2), encoding="utf-8" )
     # 경로 반환
     return str(path)
