@@ -31,6 +31,18 @@ DUMMY_USERS = [
 
 # 테이블 초기화, 더미 데이터 삽입
 def init():
+    hook = MySqlHook(mysql_conn_id=MYSQL_CONN_ID)
+    # 1. 테이블 초기화
+    hook.run( CREATE_USERS ) # 테이블이 없을 때에만 생성
+    # 2. 더미 데이터 삽입
+    for user_id, income, loan_amt in DUMMY_USERS:
+        hook.run(
+            "insert into demo_credit_users (user_id, income, loan_amt)"
+            "values (%s,%s,%s)"
+            "on duplicate key update income=%s, loan_amt=%s"
+            , parameters=(user_id, income, loan_amt, income, loan_amt)
+        )
+    print('합성 고객 더미 데이터 입력 완료')
     pass
 # 고객 정보 추출
 def extract():
