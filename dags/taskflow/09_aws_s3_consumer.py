@@ -21,7 +21,7 @@ UPLOAD_FILE_NAME = "costs.csv"
 # 3. DAG 정의
 @dag(
      dag_id         = "09_aws_s3_consumer",         # 수정
-     description    = "",  # 수정 
+     description    = "s3에 업로드 된 데이터를 감시",  # 수정 
      default_args   =  {
         "owner"             : "ai-cp2-06", 
         "depends_on_past"   : False,       
@@ -36,7 +36,20 @@ UPLOAD_FILE_NAME = "costs.csv"
 def aws_s3_consumer():
     pass
     # 3-1. task 선언 및 생성
+    # 센서 오퍼레이터 구성 -> 센싱 작업 진행
+    wait_for_trigger = S3KeySensor(
+
+    )
+    # 센서에 잡힌 객체 읽기
+    @task
+    def extract_data():
+        pass
+
+    # 해당 객체 삭제 -> 최초 상태를 유지 -> 센서 작동 준비
+    delete_data = S3DeleteObjectsOperator()
+    
     # 3-2. 의존성
+    wait_for_trigger >> extract_data() >> delete_data # 감지 > 읽기(및 처리) > 삭제
 
 # 4. DAG 객체 생성
 aws_s3_consumer()
