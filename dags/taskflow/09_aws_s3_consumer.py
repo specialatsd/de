@@ -63,8 +63,8 @@ def aws_s3_consumer():
     delete_data = S3DeleteObjectsOperator(
         task_id = "delete_data",
         keys = [S3_KEY],
-        bucket_name = BUCKET_NAME,
-        aws_conn_id = AWS_CONN_ID,
+        bucket = BUCKET_NAME,
+        aws_conn_id = AWS_CONN_ID
     )
     
     # 3-2. 의존성
