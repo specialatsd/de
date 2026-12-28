@@ -2,10 +2,10 @@ locals {
     # 해당 리전에서 사용한 az를 구한 후
     # 앞에서부터 사용가능한 az를 선택함
     # 개수는 변수에서 설정
-  aws_availability_zones = slice(
+  availability_zones = slice(
     data.aws_availability_zones.available, # 사용가능한 az 목록
     0,
-    length(var.public_subnet_cidr)
+    length(var.public_subnet_cidrs)
   )
 
   # 필요한 이름 설정
