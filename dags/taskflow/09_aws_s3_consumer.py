@@ -15,7 +15,7 @@ from common import AWS_CONN_ID, BUCKET_NAME
 
 # 2. 전역변수
 KST = pendulum.timezone("Asia/Seoul")    
-UPLOAD_FILE_NAME = "costs.csv"      
+UPLOAD_FILE_NAME = "sensor_data.csv"      
 # 프로듀서가 업로드한 객체키 경로 정의 필요
 S3_KEY = UPLOAD_FILE_NAME               # 추후 경로가 추가될 것을 고려하여 별도 변수로 관리
 
@@ -47,7 +47,7 @@ def aws_s3_consumer():
         # 센싱에 대한 인터벌 등 세팅
         mode = "reschedule",        # 확인 간격 동안 스케줄 재할당
         poke_interval = 10,         # (*)10초 간격 객체 확인
-        timeout=60*10,              # 최장 대기 10분
+        timeout= 60*10,              # 최장 대기 10분
     )
     # 센서에 잡힌 객체 읽기
     @task
