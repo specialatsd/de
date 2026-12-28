@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 # 실행 가능한 도메인 이름을 제한
 VALID_DOMAINS = {"ecommerce", "finance", "smartfactory", "game"}
-# 허용할 로그 출력 방식 정의
+# 허용할 로그 출력 방식 정의 -> 추후 클라우드 확장 (kinesis 등)
 VALID_OUTPUT_MODES = {"stdout", "file", "both"}
 
 
