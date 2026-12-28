@@ -60,7 +60,12 @@ def aws_s3_consumer():
         print(data)
 
     # 해당 객체 삭제 -> 최초 상태를 유지 -> 센서 작동 준비
-    delete_data = S3DeleteObjectsOperator()
+    delete_data = S3DeleteObjectsOperator(
+        task_id = "delete_data",
+        keys = [S3_KEY],
+        bucket_name = BUCKET_NAME,
+        aws_conn_id = AWS_CONN_ID,
+    )
     
     # 3-2. 의존성
     wait_for_trigger >> extract_data() >> delete_data # 감지 > 읽기(및 처리) > 삭제
