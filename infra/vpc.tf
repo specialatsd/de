@@ -33,6 +33,11 @@ resource "aws_route_table" "public" {
     Name = "${var.project_name}-public-rt"
   }
   vpc_id = aws_vpc.main.id
+  # 어디서 들어오던 트레픽을 IGW에 전달
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.public.id
+  }
 }
 
 resource "aws_route_table_association" "public" {
