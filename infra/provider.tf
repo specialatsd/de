@@ -1,0 +1,14 @@
+provider "aws" {
+  region = var.aws_region
+  # 공통 태그 적용 -> 기본 태그로 적용하겠다 -> 리소스에 기본 반영됨
+  default_tags {
+    tags = {
+        Project = var.project_name
+        ManageBy = "Terraform"
+    }
+  }
+}
+# 모든 가용영역 조회 
+data "aws_availability_zones" "available"{
+    state = "available"
+}
