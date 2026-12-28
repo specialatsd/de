@@ -167,9 +167,9 @@ L generator
 - [*]variable.tf   : 리전, 프로젝트명, ...
 - [v]version.tf    : 버전
 - [v]provider.tf   : 공급자 (aws)
-- locals.tf     : 반복 데이터, 가공값,
-- vpc.tf        : 네트워크
-- sg.tf         : 보안그룹
+- [v]locals.tf     : 반복 데이터, 가공값,
+- vpc.tf        : 네트워크 (publice subnet 계열만 필요)
+- sg.tf         : 보안그룹 
 - iam.tf        : fargate가 ecr에서 이미지 획득, cloudwatch에 로그 기록 -> 권한 부여
 - logs.tf       : cloudwatch에 로그 그룹을 생성하여 저장(추후 데이터 파이프라인 구성시 제외) -> 모니터링
 - ecr.tf        : 로그 생성기를 가진 이미지(도커로 생성) 저장하는 저장소
