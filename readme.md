@@ -36,3 +36,12 @@ http://localhost:8080
         - `task flow` 중심으로 오퍼레이터 구성 @task 등장, 하이브리드(@task, operator) => task 생성
     - airflow 3.x : 
         - task flow `sdk` 중심으로 API 개편, 진입로 일원화 됨, 하이브리드(@task, operator) => task 생성
+
+
+# AWS 연동
+- airflow 대시보드 > 홈 > 관리자 > 커넥션 추가 > 
+    ![alt text](image.png)
+- 추가 필드 
+```
+    "region_name": "ap-northeast-2"
+```
