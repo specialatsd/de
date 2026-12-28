@@ -1,0 +1,42 @@
+'''
+목표 : s3 객체 감시(센서), 데이터 읽기, 처리, 삭제 등
+응용 : 렌터카 사진 촬영 후 반납 -> 센서 -> 읽기 -> AI 평가 -> 응답 후 -> 삭제/이관
+task : 하이브리드 스타일
+'''
+
+# 1. 모듈 가져오기
+from datetime import timedelta
+import pendulum
+from airflow.sdk import dag, task
+from airflow.providers.amazon.aws.hooks.s3 import S3Hook
+from airflow.providers.amazon.aws.sensors.s3 import S3KeySensor # 특정 s3내 저장된 객체를 감시
+from airflow.providers.amazon.aws.operators.s3 import S3DeleteObjectsOperator  # s3내 특정 객체 삭제
+from common import AWS_CONN_ID, BUCKET_NAME
+
+# 2. 전역변수
+KST = pendulum.timezone("Asia/Seoul")    
+UPLOAD_FILE_NAME = "costs.csv"      
+# 프로듀서가 업로드한 객체키 경로 정의 필요
+
+# 3. DAG 정의
+@dag(
+     dag_id         = "09_aws_s3_consumer",         # 수정
+     description    = "",  # 수정 
+     default_args   =  {
+        "owner"             : "ai-cp2-06", 
+        "depends_on_past"   : False,       
+        "retries"           : 1,           
+        "retry_delay"       : timedelta(minutes=1),  
+    },
+     schedule       = "@daily",        
+     start_date     = pendulum.datetime(2026, 12, 21, tz=KST),
+     catchup        = False,           
+     tags           = ["s3", "aws", "consumer"] # 수정 
+)
+def aws_s3_consumer():
+    pass
+    # 3-1. task 선언 및 생성
+    # 3-2. 의존성
+
+# 4. DAG 객체 생성
+aws_s3_consumer()
