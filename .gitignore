@@ -1,0 +1,6 @@
+ airflow/
+
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.pem

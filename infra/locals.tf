@@ -3,7 +3,7 @@ locals {
     # 앞에서부터 사용가능한 az를 선택함
     # 개수는 변수에서 설정
   availability_zones = slice(
-    data.aws_availability_zones.available, # 사용가능한 az 목록
+    data.aws_availability_zones.available.names, # 사용가능한 az 목록
     0,
     length(var.public_subnet_cidrs)
   )
