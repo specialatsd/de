@@ -17,6 +17,8 @@ from common import AWS_CONN_ID, BUCKET_NAME
 KST = pendulum.timezone("Asia/Seoul")    
 UPLOAD_FILE_NAME = "costs.csv"      
 # 프로듀서가 업로드한 객체키 경로 정의 필요
+S3_KEY = UPLOAD_FILE_NAME               # 추후 경로가 추가될 것을 고려하여 별도 변수로 관리
+
 
 # 3. DAG 정의
 @dag(
@@ -38,12 +40,24 @@ def aws_s3_consumer():
     # 3-1. task 선언 및 생성
     # 센서 오퍼레이터 구성 -> 센싱 작업 진행
     wait_for_trigger = S3KeySensor(
-
+        task_id = "wait_for_trigger",
+        bucket_key = S3_KEY,
+        bucket_name = BUCKET_NAME,
+        aws_conn_id = AWS_CONN_ID,
+        # 센싱에 대한 인터벌 등 세팅
+        mode = "reschedule",        # 확인 간격 동안 스케줄 재할당
+        poke_interval = 10,         # (*)10초 간격 객체 확인
+        timeout=60*10,              # 최장 대기 10분
     )
     # 센서에 잡힌 객체 읽기
     @task
     def extract_data():
-        pass
+        # 실제 업로드 되었는지 체크
+        hook = S3Hook(aws_conn_id=AWS_CONN_ID) # s3 연결 객체 생성
+        # 체크 (실제 존재하는가?)
+        data = hook.read_key(key=S3_KEY, bucket_name=BUCKET_NAME)
+        # 성공
+        print(data)
 
     # 해당 객체 삭제 -> 최초 상태를 유지 -> 센서 작동 준비
     delete_data = S3DeleteObjectsOperator()
