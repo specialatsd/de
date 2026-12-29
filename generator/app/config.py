@@ -59,6 +59,9 @@ class Settings:
     environment: str
     run_id: str
     seed: int | None
+    # [브론즈 추가], kinesis 관련 class 맴버 변수 추가
+    kinesis_enabled: bool
+    kinesis_stream_name: str
 
     # 인스턴스 없이 Settings.from_env() 형태로 호출 가능하게 선언
     @classmethod
@@ -115,6 +118,13 @@ class Settings:
         # seed가 있으면 정수로 변환하고 없으면 None 사용
         seed = int(seed_raw) if seed_raw else None
 
+        # [브론즈 추가], kinesis 변수값들 초기화
+        # KINESIS_ENABLED 환경변수값을 체크하여 세팅, 없다면 False로 초기화 함
+        kinesis_enabled = _env_bool("KINESIS_ENABLED", False)
+        kinesis_stream_name = _env("KINESIS_STREAM_NAME", "")
+        if kinesis_enabled and not kinesis_stream_name:
+            raise ValueError("KINESIS_STREAM_NAME은 KINESIS_ENABLED true일 때 필수 옵션입니다")
+
         # 검증이 끝난 환경변수 값으로 Settings 객체 생성 -> 클레스에 인자 넣어서 객체 생성
         return cls(
             domain                          =domain,
@@ -132,4 +142,7 @@ class Settings:
             environment                     =_env("ENVIRONMENT", "simulation"),
             run_id                          =_env("RUN_ID", "manual"),
             seed                            =seed,
+            # [브론즈 추가]
+            kinesis_enabled                 =kinesis_enabled,
+            kinesis_stream_name             =kinesis_stream_name
         )
