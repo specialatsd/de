@@ -28,3 +28,23 @@ variable "log_retention_days" {
   description = "로그 저장 기간. 이후 자동 삭제"
   type        = number
 }
+
+# fargate 컴퓨팅 옵션
+variable "task_cpu" {
+  default     = 512
+  description = "0.5 vCPU"
+  type        = number
+}
+
+variable "task_momory" {
+  default     = 1024
+  description = "Mib"
+  type        = number
+}
+
+# 이미지의 태그 -> latest
+variable "image_tag" {
+  default     = "latest"
+  description = "task가 정의될 때 참고하는 태그명, 가장 최신을 의미"
+  type        = string
+}
