@@ -180,4 +180,21 @@ L generator
 - 조건
     - 로컬 pc에서 .\scripts/run-local.bat 구동 테스트 OK
     - 인프라 구성 plan OK
-- 세팅
+- 세팅 (프로젝트 루트에서 진행)
+    ```
+    .\scripts/run-local.bat
+    ./scripts/run-local.sh
+    ```
+
+
+# 로그 발생
+    ```
+    .\scripts/run-generator.bat [domain] [duration] [rps] [corruption] [output] [time_scale]
+    ./scripts/run-generator.sh [domain] [duration] [rps] [corruption] [output] [time_scale]
+    ```
+
+# 삭제 (위치에 따라 명령 옵션 조절)
+```
+# ~/infra에서 아래 명령
+terraform destroy
+```
