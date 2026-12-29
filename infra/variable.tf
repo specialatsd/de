@@ -56,9 +56,25 @@ variable "kineses_shard_count" {
   description = "KDS 샤드 수"
   type        = number
 }
+
 # 몇시간까지 보관할 것인가?
 variable "kinesis_retention_hour" {
   default     = 24
   description = "KDS 미전송 데이터 보관 시간"
+  type        = number
+}
+
+# 버퍼 용량
+# 최소 1MiB, 최대 128 MiB입니다. 5 MiB을(를) 권장
+variable "firhose_buffer_size" {
+  default     = 1
+  description = "해당 크기만큼 데이터가 쌓이면 강제 전송. 실습상 최소로 정의"
+  type        = number
+}
+
+# 최소 0초, 최대 900 초 입니다. 300초 을(를) 권장
+variable "firhose_buffer_interval" {
+  default     = 60
+  description = "해당 시간까지 데이터가 쌓이면 강제 전송. 단 용량이 목표량에 도달하지 않았을 때. 실습 상 나름 최소로 정의"
   type        = number
 }

@@ -17,7 +17,13 @@ resource "aws_kinesis_firehose_delivery_stream" "logs" {
 
   # 출력(대상) 상세
   extended_s3_configuration {
-    
+    # 버킷
+    bucket_arn = aws_s3_bucket.data.arn
+    # 역할
+    role_arn = aws_iam_role.firehose_role.arn
+    # 버퍼링 용량, 시간 설정
+    buffering_size      = var.firhose_buffer_size
+    buffering_interval  = var.firhose_buffer_interval
   }
   # 의존성
   depends_on = [ 
