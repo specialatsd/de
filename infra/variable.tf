@@ -48,3 +48,16 @@ variable "image_tag" {
   description = "task가 정의될 때 참고하는 태그명, 가장 최신을 의미"
   type        = string
 }
+
+# 샤드 개수
+variable "kineses_shard_count" {
+  default     = 1
+  description = "KDS 샤드 수"
+  type        = number
+}
+# 몇시간까지 보관할 것인가?
+variable "kinesis_retention_hour" {
+  default     = 24
+  description = "KDS 미전송 데이터 보관 시간"
+  type        = number
+}
