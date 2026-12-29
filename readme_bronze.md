@@ -66,7 +66,7 @@
 - 추가
     - kinesis.tf
     - firehose.tf
-    - s3.tf
+    - s3.tf             # 2. 신규 구성
 ```
 
 # 로그제너레이터
