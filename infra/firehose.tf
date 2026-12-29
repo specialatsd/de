@@ -24,6 +24,17 @@ resource "aws_kinesis_firehose_delivery_stream" "logs" {
     # 버퍼링 용량, 시간 설정
     buffering_size      = var.firhose_buffer_size
     buffering_interval  = var.firhose_buffer_interval
+    # 데이터 레코드 압축(혹은 비압축)
+    #compression_format = "UNCOMPRESSED" # 원본 그대로 저장
+    compression_format = "GZIP" # 압축
+    # 시간대
+    custom_time_zone = "Asia/Seoul"
+    # s3 버킷 내 접두사
+    # bronze/year=2026/month=12/day=29/hour=14/.... => 열기반 검색, 데이터 추출 가능
+    # athena 등 다양한 열 검색 엔진을 사용에 유용
+    prefix = "bronze/year=!{timestamp:yyyy}/month=!{timestamp:mm}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
+    # s3 버킷 내 오류 접두사
+    error_output_prefix = 
   }
   # 의존성
   depends_on = [ 
