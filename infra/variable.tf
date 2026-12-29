@@ -49,6 +49,7 @@ variable "image_tag" {
   type        = string
 }
 
+# [브론즈 추가]
 # 샤드 개수
 variable "kineses_shard_count" {
   default     = 1
