@@ -27,3 +27,22 @@ resource "aws_iam_role_policy_attachment" "ecs_attachment" {
   # aws가 사전에 준비해 둔 정책을 연결하여 필요로하는 모든 권한을 획득
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
 }
+
+# [브론즈 추가]
+# firehose 용 role/policy 추가
+data "aws_iam_policy_document" "firehose_assume" {
+  statement {
+    effect  = "Allow" # 허가
+    actions = ["sts:AssumeRole"]
+    # EKS 서비스에서만 해당 역할을 사용하도록 허가
+    principals {
+      type        = "Service"
+      identifiers = ["firehose.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "firehose_role" {
+  name               = "${var.project_name}-firehose-role"
+  assume_role_policy = data.aws_iam_policy_document.firehose_assume.json
+}
