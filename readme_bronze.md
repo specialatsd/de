@@ -65,7 +65,7 @@
     - output.tf         # 수정/추가
 - 추가
     - [v]kinesis.tf     # 3. 신규 구성
-    - firehose.tf
+    - [v]firehose.tf
     - [v]s3.tf          # 2. 신규 구성
 ```
 

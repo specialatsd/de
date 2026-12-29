@@ -48,12 +48,12 @@ resource "aws_iam_role" "firehose_role" {
 # firehose는 입력으로 kinesis(로 부터 읽고), 출력으로 s3(에 저장/전송), 권한
 data "aws_iam_policy_document" "kinesis_firehose_s3_policy" {
   statement {
-    effect  = "Allow" # 허가
+    effect = "Allow" # 허가
     actions = [
       "kinesis:DescribeStream",
       "kinesis:GetShardIterator",
       "kinesis:GetRecords",
-      "kinesis:ListShards"      
+      "kinesis:ListShards"
     ]
     resources = [
       # 특정 리소스에 대해서만 권한 부여
@@ -62,7 +62,7 @@ data "aws_iam_policy_document" "kinesis_firehose_s3_policy" {
   }
   # s3 쓰기 권한
   statement {
-    effect  = "Allow" # 허가
+    effect = "Allow" # 허가
     actions = [
       "s3:AbortMultipartUpload",
       "s3:GetBucketLocation",
@@ -78,10 +78,52 @@ data "aws_iam_policy_document" "kinesis_firehose_s3_policy" {
 }
 # firehose_role 에 kinesis_firehose_s3_policy를 연결하여 해당 role이 모두 사용할 수 있도록 구성
 resource "aws_iam_role_policy" "firehose" {
-  name = "${var.project_name}-kinesis-firehose-s3-policy"
-  role = aws_iam_role.firehose_role.id
+  name   = "${var.project_name}-kinesis-firehose-s3-policy"
+  role   = aws_iam_role.firehose_role.id
   policy = data.aws_iam_policy_document.kinesis_firehose_s3_policy.json
 }
 
 
 # ecs task -> kinesis 로그 전송 role, policy 추가 (쓰기권한)
+# ecs-tasks 전체 권한을 가진 role
+resource "aws_iam_role" "ecs_task_kinesis" {
+  name               = "${var.project_name}-ecs-task-kinesis"
+  assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
+}
+# kinesis에 데이터를 put 하는 권한 획득
+data "aws_iam_policy_document" "ecs_task_kinesis" {
+  # kinesis 쓰기 권한
+  statement {
+    effect = "Allow" # 허가
+    actions = [
+      "kinesis:PutRecords",
+      "kinesis:PutRecord"
+    ]
+    resources = [
+      # 특정 리소스에 대해서만 권한 부여
+      aws_kinesis_stream.logs.arn
+    ]
+  }
+  # s3 쓰기 권한
+  statement {
+    effect = "Allow" # 허가
+    actions = [
+      "s3:AbortMultipartUpload",
+      "s3:GetBucketLocation",
+      "s3:ListBucket",
+      "s3:PutObject"
+    ]
+    resources = [
+      # 해당 버킷에만 쓰기 권한
+      aws_s3_bucket.data.arn,
+      "${aws_s3_bucket.data.arn}/*" # 해당 버킷 이하 모든 경로
+    ]
+  }
+}
+
+# firehose_role 에 kinesis_firehose_s3_policy를 연결하여 해당 role이 모두 사용할 수 있도록 구성
+resource "aws_iam_role_policy" "ecs_task_kinesis" {
+  name   = "${var.project_name}-kinesis-write"
+  role   = aws_iam_role.ecs_task_kinesis.id
+  policy = data.aws_iam_policy_document.ecs_task_kinesis.json
+}

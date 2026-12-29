@@ -3,7 +3,7 @@
 resource "aws_kinesis_firehose_delivery_stream" "logs" {
   # 대상 유형
   destination = "extended_s3"
-  
+
   # 이름
   name = local.firehose_name
 
@@ -22,8 +22,8 @@ resource "aws_kinesis_firehose_delivery_stream" "logs" {
     # 역할
     role_arn = aws_iam_role.firehose_role.arn
     # 버퍼링 용량, 시간 설정
-    buffering_size      = var.firhose_buffer_size
-    buffering_interval  = var.firhose_buffer_interval
+    buffering_size     = var.firhose_buffer_size
+    buffering_interval = var.firhose_buffer_interval
     # 데이터 레코드 압축(혹은 비압축)
     #compression_format = "UNCOMPRESSED" # 원본 그대로 저장
     compression_format = "GZIP" # 압축
@@ -37,8 +37,8 @@ resource "aws_kinesis_firehose_delivery_stream" "logs" {
     error_output_prefix = "error/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:mm}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
   }
   # 의존성
-  depends_on = [ 
+  depends_on = [
     # 선행적으로 해당 정책이 먼저 구성되어야 함
     aws_iam_role_policy.firehose
-   ]
+  ]
 }
