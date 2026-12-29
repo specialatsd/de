@@ -58,7 +58,7 @@
     - [v]locals.tf      # 4. 수정/추가
     - [v]vpc.tf       
     - [v]sg.tf         
-    - iam.tf            # 수정/추가 (firehose 관련, ecs task -> kinesis put)
+    - [v]iam.tf            # 수정/추가 (firehose 관련, ecs task -> kinesis put)
     - [v]logs.tf       
     - [v]ecr.tf        
     - ecs.tf            # 수정/추가

@@ -31,6 +31,8 @@ resource "aws_ecs_task_definition" "generator" {
 
   # 권한(ecs 기본, ecr push, cloudwatch 로그기록)
   execution_role_arn = aws_iam_role.ecs_role.arn
+  # [브론즈 추가] 컨테이너 내부에서 파이썬 가동(로그젠)되어 로그 생성하여 kinesis 전송하는 권한
+  task_role_arn = aws_iam_role.ecs_task_kinesis.arn
 
   # 컨테이너 상세 정의서(명세서)
   container_definitions = jsonencode([
@@ -44,6 +46,11 @@ resource "aws_ecs_task_definition" "generator" {
 
       # 환경변수 -> 외부에서 통제 가능함
       environment = [
+        # [브론즈 추가]
+        # kinesis 기능 활성화
+        { name = "KINESIS_ENABLED", value = "true" },
+        # kinesis 이름
+        { name = "KINESIS_STREAM_NAME", value = aws_kinesis_stream.logs.name },
         { name = "DOMAIN", value = "ecommerce" },
         { name = "DURATION_SECONDS", value = "300" },
         { name = "MAX_EVENTS", value = "0" },
