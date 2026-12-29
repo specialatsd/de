@@ -14,5 +14,9 @@ resource "aws_ecs_task_definition" "generator" {
   requires_compatibilities = [ "FARGATE" ]
 
   # 네트워크 구성 : task가 작동할 때 2개의 존을 번갈아 가면서 사용하도록 할당
+  # bridge  : Docker 브짓지 네트워크 사용
+  # host    : EC2 호스트 네트워크 공유
+  # awsvpc  : task마다 독립적인 ENI, private IP, SG 등을 할당 => 고유하게 작동 <- fargate는 이것만 지원
+  # none    : 네트워크 사용 x 
   network_mode = "awsvpc"
 }
