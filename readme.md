@@ -9,10 +9,10 @@
 - log_gen 브런치 목표 인프라
   ```
   로그발생 -> ecs에서 task 가동 -> aws ecs run-task ...
-  
-                                    ┌→ CloudWatch Logs
-                                    │   운영/디버깅
-    `Fargate 기반 log generator` ────┤
+
+                                ┌→ CloudWatch Logs
+                                │  운영/디버깅
+    `Fargate log generator` ────┤
   ```
 
 # AWS Fargate
