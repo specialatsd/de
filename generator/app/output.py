@@ -27,6 +27,10 @@ class JsonlOutput:
         self.log_file = log_file
         # 아직 열리지 않은 파일 핸들을 None으로 초기화
         self._handle: TextIO | None = None
+        # [브론즈 추가] 인스턴스 맴버변수 초기화 => 생성자의 주업무
+        self.kinesis_enabled = kinesis_enabled
+        self.kinesis_stream_name = kinesis_stream_name
+        self._kinesis = None # kinesis 서비스 객체 신규 변수 준비
 
         # 파일 출력이 필요한 모드일 때만 파일을 준비
         if mode in {"file", "both"}:
@@ -36,6 +40,11 @@ class JsonlOutput:
             path.parent.mkdir(parents=True, exist_ok=True)
             # 기존 파일 뒤에 UTF-8 라인 버퍼링 방식으로 이어쓰기
             self._handle = path.open("a", encoding="utf-8", buffering=1)
+
+        # [브론즈 추가] kinesis_enabled이 True 이면 kinesis로 전송하는 출력 진행
+        # kinesis 객체가 필요함
+        if self.kinesis_enabled:
+            self._kinesis = boto3.client("kinesis")
 
     # 이벤트 한 건을 JSON 문자열로 변환해 지정된 출력 대상으로 전송
     def emit(self, event: dict, malformed_json: bool = False) -> None:
