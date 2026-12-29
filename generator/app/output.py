@@ -12,11 +12,15 @@ from pathlib import Path
 # 파일 핸들의 타입을 명확하게 지정
 from typing import TextIO
 
+# [브론즈 추가] AWS SDK 패키지 추가
+import boto3
 
 # JSONL 형식의 stdout/파일 출력을 담당하는 클래스
 class JsonlOutput:
     # 출력 방식과 로그 파일 경로를 초기화
-    def __init__(self, mode: str, log_file: str):
+    # [브론즈 추가] 생성자 매개변수(파라미터) 2개 추가
+    def __init__(self, mode: str, log_file: str,
+                kinesis_enabled: bool=False, kinesis_stream_name: str=""):
         # stdout/file/both 중 선택한 출력 모드 저장
         self.mode = mode
         # 파일 출력 시 사용할 경로 저장
