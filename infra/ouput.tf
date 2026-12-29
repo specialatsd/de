@@ -22,3 +22,21 @@ output "security_group_id" {
 output "public_subnet_ids" {
   value = aws_subnet.public[*].id
 }
+
+# [브론즈 추가]
+output "kinesis_stream_name" {
+  value = aws_kinesis_stream.logs.name
+}
+
+output "kinesis_stream_arn" {
+  value = aws_kinesis_stream.logs.arn
+}
+
+output "firehose_name" {
+  value = aws_kinesis_firehose_delivery_stream.logs.name
+}
+
+output "s3_bucket_name" {
+  value = aws_s3_bucket.data.bucket
+}
+
