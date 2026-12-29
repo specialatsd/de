@@ -53,20 +53,20 @@
 ```
 - 기존 => 관련된 인프라 요소 수정
     - variable.tf       # 수정/추가     
-    - version.tf        
-    - provider.tf       # 1. 수정/추가
+    - [v]version.tf        
+    - [v]provider.tf       # 1. 수정/추가
     - locals.tf         # 수정/추가
-    - vpc.tf       
-    - sg.tf         
+    - [v]vpc.tf       
+    - [v]sg.tf         
     - iam.tf            # 수정/추가 (firehose 관련, ecs task -> kinesis put)
-    - logs.tf       
-    - ecr.tf        
+    - [v]logs.tf       
+    - [v]ecr.tf        
     - ecs.tf            # 수정/추가
     - output.tf         # 수정/추가
 - 추가
     - kinesis.tf
     - firehose.tf
-    - s3.tf             # 2. 신규 구성
+    - [v]s3.tf             # 2. 신규 구성
 ```
 
 # 로그제너레이터
