@@ -1,9 +1,9 @@
 # 저장소 구성
 resource "aws_ecr_repository" "generator" {
   # 저장소의 이름
-  name = "${local.repository_name}"
+  name                 = local.repository_name
   image_tag_mutability = "MUTABLE"
-  force_delete = true # 저장소 삭제 시 이미지 같이 삭제 여부
+  force_delete         = true    # 저장소 삭제 시 이미지 같이 삭제 여부
   image_scanning_configuration { # 이미지 푸시 시 자동검사
     scan_on_push = true
   }
@@ -14,8 +14,8 @@ resource "aws_ecr_repository" "generator" {
 
 # ECR 저장에 관련된 생애주기 정책 -> 저장소에 정책 부여
 resource "aws_ecr_lifecycle_policy" "generator" {
-    repository = aws_ecr_repository.generator.name
-    
+  repository = aws_ecr_repository.generator.name
+
   policy = jsonencode({
     rules = [
       {
