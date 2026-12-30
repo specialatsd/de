@@ -24,7 +24,7 @@
                                         │
                                         │
                                         ↓
-                                        Firehose  : 버퍼구성(용량, 시간) => s3에게 put
+                                        Firehose  : 버퍼구성(용량, 시간) => s3에게 put (GZIP 압축하여 저장(원본:jsonl))
                                         ↓
                                         S3 : bronze layer (메달리온 아킥텍처 기반)
                                       

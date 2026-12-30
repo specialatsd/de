@@ -1,0 +1,53 @@
+# 목표 시스템
+```
+# →←↑↓
+로그 생성기 (fargate, ECS)
+        ↓
+    kinesis → firehose → s3 bronze (raw data) : 원본 데이터 보관 (기간 설정 → 정책)
+        ↓
+    flink → 비정상 데이터 kinesis → firehose → s3 rejected
+    (검증/정제/변환 등 전처리 수행, 실시간 스트리밍에서 데이터 전처리 수행 서비스)
+        ↓
+    정상 데이터 kinesis
+        ↓
+    firehose
+        ↓
+    s3 silver (transform data)  : 전처리된 데이터 보관 → 골드로 진행 단계
+
+```
+
+# flink
+- 대상 : 실시간/대용량 스트리밍 데이터에서
+- 목표 : 실행 가능한 분석정보를 확보하기 위해 데이터 전처리/정제 등 작업 수행
+- 특징 : 
+    - 거의 지연 없다, 실시간 처리
+    - 실시간 스트림 처리: Kinesis에서 들어오는 데이터를 계속 읽으면서 즉시 처리
+    - Stateful Processing: 이전 이벤트 상태를 기억하면서 집계·판단 가능
+    - Event Time 지원: 데이터가 실제 발생한 시간을 기준으로 처리 가능
+    - Window 처리: 1분, 5분, 1시간 단위 집계 같은 작업에 강함
+    - Checkpoint / 장애 복구: 처리 상태를 저장해서 장애 후 이어서 처리 가능
+    - Exactly-once 처리 지원: 중복이나 누락을 최소화하는 신뢰성 높은 스트림 처리 가능
+    - `대용량 처리에 적합`: 지속적인 고속 이벤트 처리에 Lambda보다 유리
+    - 복잡한 처리 가능: 필터링, 변환, 집계, 조인, 이상 탐지 등에 적합
+- 실시간성
+    - 실시간 처리 : flink(고비용), lambda(서버리스(컴퓨팅 용량 제한존재), 저비용)
+        - 코드를 외부에서 작성(라이브러리(패키지) 추가) => 업로드
+        - 언어 : 자바, 파이썬, node등... 
+    - 실시간 처리 필요 없다면 -> airflow를 사용하여 pandas/polars/spark로 처리 
+
+
+# 데이터 레이크(저장소 관점)
+- 데이터, 소스코드(flink앱, lambda앱, spark 앱, 파이썬 코드)
+```
+s3 버킷
+L bronze/
+    L year=.../month=.../day=.../hour=...
+L silver/
+    L year=.../month=.../day=.../hour=...
+L flink/
+    L application/
+        L xxxx.zip(*.py, pom.xml. *.jar)
+L error/
+    L bronze/
+    L silver/
+```
