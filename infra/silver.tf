@@ -1,6 +1,6 @@
 # [실버 추가] 실버 레이어 구성을 위한 kinesis, firehose 통합 구성
-resource "aws_kinesis_stream" "logs" {
-  name = local.kinesis_stream_name
+resource "aws_kinesis_stream" "silver" {
+  name = local.silver_kinesis_stream_name
   # 구성방식
   stream_mode_details {
     # 프로비저닝 모드로 구성 => 샤드 수 직접 지정

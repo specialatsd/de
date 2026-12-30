@@ -89,8 +89,21 @@ variable "silver_kineses_shard_count" {
   type        = number
 }
 
-# 몇시간까지 보관할 것인가?
+# 실버용 몇시간까지 보관할 것인가?
 variable "silver_kinesis_retention_hour" {
+  default     = 24
+  description = "KDS 미전송 데이터 보관 시간"
+  type        = number
+}
+# 리젝용 샤드 개수
+variable "rejected_kineses_shard_count" {
+  default     = 1
+  description = "KDS 샤드 수"
+  type        = number
+}
+
+# 리젝용 몇 시간까지 보관할 것인가?
+variable "rejected_kinesis_retention_hour" {
   default     = 24
   description = "KDS 미전송 데이터 보관 시간"
   type        = number
