@@ -5,6 +5,9 @@ locals {
   flink_artifact_path = "${path.module}/../flink/target/flink-silver.zip"
   # zip 내용에 MD5 해시 계산 -> 코드가 변경되었는지 식별 용도 활용
   flink_artifact_hash = filemd5(local.flink_artifact_path)
+
+  # flink 관련
+  flink_application_name = "${var.project_name}-silver-flink"
 }
 
 # flink app -> s3에 위치
@@ -23,5 +26,10 @@ resource "aws_s3_object" "flink_app" {
 
 # flink
 resource "aws_kinesisanalyticsv2_application" "silver" {
-  
+  # 이름 
+  name = local.flink_application_name
+  # 설명
+  description = "silver kinesis using flink"
+  # 런타임 환경
+  runtime_environment = var.flink_runtime_environment
 }
