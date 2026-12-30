@@ -1,0 +1,1 @@
+# [실버 추가] flink 로그를 cloudwatch에 전송
