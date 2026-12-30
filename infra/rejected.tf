@@ -24,16 +24,16 @@ resource "aws_kinesis_firehose_delivery_stream" "rejected" {
   }
 
   extended_s3_configuration {
-    bucket_arn = aws_s3_bucket.data.arn
-    role_arn = aws_iam_role.firehose_role.arn
-    buffering_size     = var.firhose_buffer_size
-    buffering_interval = var.firhose_buffer_interval
-    compression_format = "GZIP"
-    custom_time_zone = "Asia/Seoul"
-    prefix = "bronze/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
-    error_output_prefix = "error/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
+    bucket_arn          = aws_s3_bucket.data.arn
+    role_arn            = aws_iam_role.rejected_firehose_role.arn
+    buffering_size      = var.firhose_buffer_size
+    buffering_interval  = var.firhose_buffer_interval
+    compression_format  = "GZIP"
+    custom_time_zone    = "Asia/Seoul"
+    prefix              = "rejected/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
+    error_output_prefix = "error/rejected/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
   }
   depends_on = [
-    aws_iam_role_policy.firehose
+    aws_iam_role_policy.firehose_rejected
   ]
 }

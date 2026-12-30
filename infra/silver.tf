@@ -39,6 +39,6 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
     error_output_prefix = "error/silver/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
   }
   depends_on = [
-    aws_iam_role_policy.firehose
+    aws_iam_role_policy.firehose_silver
   ]
 }
