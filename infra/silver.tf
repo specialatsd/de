@@ -19,8 +19,8 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
   name = local.silver_firehose_name
 
   kinesis_source_configuration {
-    kinesis_stream_arn = aws_kinesis_stream.logs.arn
-    role_arn = aws_iam_role.firehose_role.arn
+    kinesis_stream_arn = aws_kinesis_stream.silver.arn
+    role_arn = aws_iam_role.silver_firehose_role.arn
   }
 
   extended_s3_configuration {
