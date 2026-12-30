@@ -138,8 +138,21 @@ resource "aws_glue_catalog_table" "silver" {
     }
 
   # 4. 키 설정 (파티션의로 데이터가 배치 => year, month, day, hour => 열검색 사용 적절 구성)
-  partition_keys {}
-  partition_keys {}
-  partition_keys {}
-  partition_keys {}
+  #    열검색을 위해서 파티션 설정 => 키 등록
+  partition_keys {
+    name = "year"
+    type = "string"
+  }
+  partition_keys {
+    name = "month"
+    type = "string"
+  }
+  partition_keys {
+    name = "day"
+    type = "string"
+  }
+  partition_keys {
+    name = "hour"
+    type = "string"
+  }
 }

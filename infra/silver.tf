@@ -32,7 +32,22 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
     compression_format  = "UNCOMPRESSED" # 원본
     # glue 관련
     data_format_conversion_configuration {
-      
+      # 1. 데이터 형식 변환 기능 활성화 세팅
+      enabled = true
+      # 2. 입력 데이터 형식 설정
+      input_format_configuration {}
+      # 3. json을 parquet로 변환할 때 참조할 스키마 설정
+      schema_configuration {
+        database_name   = aws_glue_catalog_database.silver.name 
+        table_name      = aws_glue_catalog_table.silver.name
+        # firehose에서 glue data catalog에 접근하기 위한 iam role
+        role_arn        = aws_iam_role.silver_firehose_role.arn
+        region          = var.aws_region
+        # 해당 테이블의 최신 스키마 버전으로 사용
+        version_id      = "LATEST"
+      }
+      # 4. 출력 데이터 형식 설정
+      output_format_configuration {}
     }
     custom_time_zone    = "Asia/Seoul"
     prefix              = "silver/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
