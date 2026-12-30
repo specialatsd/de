@@ -103,7 +103,7 @@ L error/
 
 # 인프라 구성
 ```
-[*]variable.tf      
+[*]variable.tf      # 버퍼 조정
 version.tf        
 [*]provider.tf    
 [*]locals.tf      
