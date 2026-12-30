@@ -1,4 +1,5 @@
 # 목표 시스템
+- 스마트 팩토리에서 발생되는 데이터를 실시간 처리하여 관제팀 대시보드 상에 공급하는 데이터 파이프라인 구성(가정)
 ```
 # →←↑↓
 로그 생성기 (fargate, ECS)
@@ -98,4 +99,30 @@ L flink/
 L error/
     L bronze/
     L silver/
+```
+
+# 인프라 구성
+```
+[*]variable.tf      
+version.tf        
+[*]provider.tf    
+[*]locals.tf      
+vpc.tf       
+sg.tf         
+iam.tf         
+logs.tf       
+ecr.tf        
+ecs.tf         
+[*]output.tf         
+kinesis.tf     
+[*]firehose.tf
+s3.tf        
+
+# 신규
+silver.tf           # silver kinesis, firehose
+rejected.tf         # rejected kinesis, firehose
+glue-silver.tf      # glue 데이터베이스, 테이블, 스키마 구성
+flink.tf            # flink 어플리케이션 구성
+flink-iam.tf        # 권한(flink, firehose, kinesis), 역할
+flink-logs.tf       # flink cloudwatch 로그 관리
 ```
