@@ -35,7 +35,18 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
       # 1. 데이터 형식 변환 기능 활성화 세팅
       enabled = true
       # 2. 입력 데이터 형식 설정
-      input_format_configuration {}
+      input_format_configuration {
+        # JSON 문자열을 구조화된 데이터로 해석 구성
+        deserializer {
+          # JSON 데이터를 해석하는 OpenX Json SerDe 사용
+          open_x_json_ser_de {
+            # 대소문자 구분하지 않고, 소문자로 변환 처리
+            case_insensitive = true
+            # JSON에 포함된 dot(.)을 밑줄(_)로 변환 하지 않겠다
+            convert_dots_in_json_keys_to_underscores = false
+          }
+        }
+      }
       # 3. json을 parquet로 변환할 때 참조할 스키마 설정
       schema_configuration {
         database_name   = aws_glue_catalog_database.silver.name 
@@ -47,7 +58,16 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
         version_id      = "LATEST"
       }
       # 4. 출력 데이터 형식 설정
-      output_format_configuration {}
+      output_format_configuration {
+        # 구조화된 데이터를 지정된 파일 형식으로 변환
+        serializer {
+          # 컬럼(열) 기반 저장 형식
+          parquet_ser_de {
+            # 빠른 압축과 해제 => 데이터 분석 시 속도 유리
+            compression = "SNAPPY"
+          }
+        }
+      }
     }
     custom_time_zone    = "Asia/Seoul"
     prefix              = "silver/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
