@@ -8,6 +8,8 @@ locals {
 
   # flink 관련
   flink_application_name = "${var.project_name}-silver-flink"
+  flink_log_group_name = "/aws/kinesis-analytics/${var.project_name}-silver-flink"
+  flink_log_stream_name = "${var.project_name}-kinesis-analytics-log-stream"
 }
 
 # flink app -> s3에 위치
@@ -125,7 +127,11 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
         }
     }
   }
-  cloudwatch_logging_options {}
+  
+  # flink 실행 => 로그 발생 => cloudwatch 기록
+  cloudwatch_logging_options {
+    log_stream_arn = aws_cloudwatch_log_stream.flink.arn
+  }
   depends_on = [  ]
   provider = 
 }
