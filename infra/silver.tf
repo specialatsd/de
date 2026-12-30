@@ -24,14 +24,19 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
   }
 
   extended_s3_configuration {
-    bucket_arn = aws_s3_bucket.data.arn
-    role_arn = aws_iam_role.firehose_role.arn
-    buffering_size     = var.firhose_buffer_size
-    buffering_interval = var.firhose_buffer_interval
-    compression_format = "GZIP"
-    custom_time_zone = "Asia/Seoul"
-    prefix = "bronze/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
-    error_output_prefix = "error/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
+    bucket_arn          = aws_s3_bucket.data.arn
+    role_arn            = aws_iam_role.silver_firehose_role.arn
+    buffering_size      = var.firhose_buffer_size
+    buffering_interval  = var.firhose_buffer_interval
+    # parquet 형식, 압축 Snappy => glue 연동 되어서 처리
+    compression_format  = "UNCOMPRESSED" # 원본
+    # glue 관련
+    data_format_conversion_configuration {
+      
+    }
+    custom_time_zone    = "Asia/Seoul"
+    prefix              = "silver/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
+    error_output_prefix = "error/silver/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
   }
   depends_on = [
     aws_iam_role_policy.firehose
