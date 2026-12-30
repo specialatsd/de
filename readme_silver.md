@@ -189,3 +189,32 @@ flink
     L target
         L flink-silver.zip
 ```
+
+# 최종 세팅
+```
+.\scripts\setup-flink.bat
+sh ./scripts/setup-flink.sh
+```
+
+# flink 상태 체크
+```
+.\scripts\flink-status.bat
+sh ./scripts/flink-status.sh
+
+---
+------------------------------------------------------------                                                                                             
+|                    DescribeApplication                   |
++--------------------------------+-------------+-----------+
+|              Name              |   Runtime   |  Status   |
++--------------------------------+-------------+-----------+
+|  ai-cp2-06-loggen-silver-flink |  FLINK-1_20 |  RUNNING  |
++--------------------------------+-------------+-----------+
+```
+
+# 시작
+.\scripts\flink-start.bat
+# 중단
+.\scripts\flink-stop.bat
+
+# 로그 발생
+.\scripts/run-generator.bat smartfactory 300 10 0.3 1 ap-northeast-2 1

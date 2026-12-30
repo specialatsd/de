@@ -118,7 +118,7 @@ resource "aws_iam_role_policy" "firehose_rejected" {
 }
 
 # flink 역할 권한 등
-# flink ahems 권한 조회
+# flink 모든 권한 조회
 data "aws_iam_policy_document" "flink_assume" {
   statement {
     effect  = "Allow"
