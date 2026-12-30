@@ -132,6 +132,10 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
   cloudwatch_logging_options {
     log_stream_arn = aws_cloudwatch_log_stream.flink.arn
   }
-  depends_on = [  ]
+  depends_on = [ 
+    # 역할(권한을 가진)
+    # 앱 -> 실제 키
+    aws_s3_object.flink_app
+   ]
   provider = 
 }

@@ -116,3 +116,5 @@ resource "aws_iam_role_policy" "firehose_rejected" {
   role   = aws_iam_role.rejected_firehose_role.id
   policy = data.aws_iam_policy_document.rejected_policy.json
 }
+
+# flink 역할 권한 등
