@@ -136,6 +136,7 @@ resource "aws_glue_catalog_table" "silver" {
       name = "_silver"
       type = "struct<layer:string,processor:string,schema_version:string,processed_at:string>"
     }
+  }
 
   # 4. 키 설정 (파티션의로 데이터가 배치 => year, month, day, hour => 열검색 사용 적절 구성)
   #    열검색을 위해서 파티션 설정 => 키 등록
