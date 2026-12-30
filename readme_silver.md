@@ -82,7 +82,9 @@
     - 실시간 처리 : flink(고비용), lambda(서버리스(컴퓨팅 용량 제한존재), 저비용)
         - 코드를 외부에서 작성(라이브러리(패키지) 추가) => 업로드
         - 언어 : 자바, 파이썬, node등... 
-    - 실시간 처리 필요 없다면 -> airflow를 사용하여 pandas/polars/spark로 처리 
+    - 실시간 처리 필요 없다면 -> airflow를 사용하여 pandas/polars/spark로 처리
+        - airflow
+        - aws step function
 
 
 # 데이터 레이크(저장소 관점)
@@ -125,4 +127,65 @@ s3.tf
 flink.tf            # flink 어플리케이션 구성
 [*]flink-iam.tf        # 권한(flink, firehose, kinesis), 역할
 flink-logs.tf       # flink cloudwatch 로그 관리
+```
+
+# flink 앱 구성
+## 구성
+```
+flink/
+L app
+    L main.py                   # 앤트리포인트(실행 메인), 브론즈 레이어 kinesis 읽기
+    L transform.py              # 데이터 클리닝, 약간의 전처리, 오류데이터 분류 
+                                # -> 실버 kinesis/rejected kinesis 전송
+                                # 거의 지연 없이 실시간 전처리하여 전송
+L target/                       # 빌드 후 (스크립트 제공) 앱을 묶어서 zip으로 생성 => 업로드 됨
+    L *.zip                     # s3에 업로드 되고 실행 시 flink에서 구동 됨
+L assembly
+    L assembly.xml              # flink 앱(zip) 성분 구성에 대한 정의
+L application_properties.json   # 로컬 수행 시 input/ouput kinesis 설정 -> 인프라 구성 후 수정 대기
+L pom.xml                       # 의존성 파일들을 다운로드가 필요하고, 
+                                # 이에 대한 명세서 -> 이를 기반으로 다운로드 후 zip 패키징 함
+```
+
+## 빌드 전 설치
+- 1차 빌드 구성, 인프라 구성 후 kinesis arn 변경 후 다시 빌드 수행
+- 사전 설치 프로그램 필요
+```
+# java
+## 윈도우
+winget search Microsoft.OpenJDK
+winget install Microsoft.OpenJDK.11
+
+## 맥
+brew search Microsoft.OpenJDK
+brew install --cask microsoft-openjdk@11
+
+--- 설치 후
+java -version
+
+## 윈도우 설정
+- JAVA_HOME
+- C:\Program Files\Microsoft\jdk-11.0.33.102-hotspot\
+
+# maven
+# https://maven.apache.org/download.cgi
+![alt text](image.png)
+C:\apache-maven-3.10.3 압축해제
+C:\apache-maven-3.10.3\bin 환경변수 path 추가
+
+## 맥
+brew install maven
+
+--- 설치 후
+mvn -version
+```
+
+## 빌드
+```
+.\scripts\build-flink.bat
+sh ./scripts/build-flink.sh
+---
+flink
+    L target
+        L flink-silver.zip
 ```
