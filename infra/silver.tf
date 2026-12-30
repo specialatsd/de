@@ -20,16 +20,16 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
 
   kinesis_source_configuration {
     kinesis_stream_arn = aws_kinesis_stream.silver.arn
-    role_arn = aws_iam_role.silver_firehose_role.arn
+    role_arn           = aws_iam_role.silver_firehose_role.arn
   }
 
   extended_s3_configuration {
-    bucket_arn          = aws_s3_bucket.data.arn
-    role_arn            = aws_iam_role.silver_firehose_role.arn
-    buffering_size      = var.firhose_buffer_size
-    buffering_interval  = var.firhose_buffer_interval
+    bucket_arn         = aws_s3_bucket.data.arn
+    role_arn           = aws_iam_role.silver_firehose_role.arn
+    buffering_size     = var.firhose_buffer_size
+    buffering_interval = var.firhose_buffer_interval
     # parquet 형식, 압축 Snappy => glue 연동 되어서 처리
-    compression_format  = "UNCOMPRESSED" # 원본
+    compression_format = "UNCOMPRESSED" # 원본
     # glue 관련
     data_format_conversion_configuration {
       # 1. 데이터 형식 변환 기능 활성화 세팅
@@ -49,13 +49,13 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
       }
       # 3. json을 parquet로 변환할 때 참조할 스키마 설정
       schema_configuration {
-        database_name   = aws_glue_catalog_database.silver.name 
-        table_name      = aws_glue_catalog_table.silver.name
+        database_name = aws_glue_catalog_database.silver.name
+        table_name    = aws_glue_catalog_table.silver.name
         # firehose에서 glue data catalog에 접근하기 위한 iam role
-        role_arn        = aws_iam_role.silver_firehose_role.arn
-        region          = var.aws_region
+        role_arn = aws_iam_role.silver_firehose_role.arn
+        region   = var.aws_region
         # 해당 테이블의 최신 스키마 버전으로 사용
-        version_id      = "LATEST"
+        version_id = "LATEST"
       }
       # 4. 출력 데이터 형식 설정
       output_format_configuration {

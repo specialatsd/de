@@ -68,7 +68,7 @@ variable "kinesis_retention_hour" {
 # 최소 1MiB, 최대 128 MiB입니다. 5 MiB을(를) 권장
 # [실버 추가] 공통으로 용량 증설 1 -> 64 
 variable "firhose_buffer_size" {
-  default     = 64    
+  default     = 64
   description = "해당 크기만큼 데이터가 쌓이면 강제 전송. 실습상 최소로 정의"
   type        = number
 }

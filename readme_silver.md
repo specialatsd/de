@@ -119,9 +119,9 @@ kinesis.tf
 s3.tf        
 
 # 신규
-[*]silver.tf           # silver kinesis, firehose
+[v]silver.tf           # silver kinesis, firehose
 [v]rejected.tf         # rejected kinesis, firehose
-[*]glue-silver.tf      # glue 데이터베이스, 테이블, 스키마 구성
+[v]glue-silver.tf      # glue 데이터베이스, 테이블, 스키마 구성
 flink.tf            # flink 어플리케이션 구성
 [*]flink-iam.tf        # 권한(flink, firehose, kinesis), 역할
 flink-logs.tf       # flink cloudwatch 로그 관리
