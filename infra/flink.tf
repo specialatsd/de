@@ -102,22 +102,26 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
         }
     }
 
+    # flink 엔진/어플리케이션 설정
     flink_application_configuration {
+        # 장애 복구 시 체크 포인트 설정 -> aws 기본 정책 따름
         checkpoint_configuration {
         configuration_type = "DEFAULT"
         }
 
+        # flink 로그 수집 수준(메트릭)
         monitoring_configuration {
-        configuration_type = "CUSTOM"
-        log_level          = "INFO"
-        metrics_level      = "APPLICATION"
+            configuration_type = "CUSTOM" # 직접 구성
+            log_level          = "INFO"   # 정보
+            metrics_level      = "APPLICATION" # 어플리케이션 레벨 설정
         }
 
+        # 병렬 처리 KPU 설정 => 비용, 예산 
         parallelism_configuration {
-        configuration_type   = "CUSTOM"
-        auto_scaling_enabled = true
-        parallelism          = var.flink_parallelism
-        parallelism_per_kpu  = var.flink_parallelism_per_kpu
+            configuration_type   = "CUSTOM"                        # 직접구성
+            auto_scaling_enabled = true                            # 
+            parallelism          = var.flink_parallelism
+            parallelism_per_kpu  = var.flink_parallelism_per_kpu
         }
     }
   }
