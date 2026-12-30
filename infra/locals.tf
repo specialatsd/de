@@ -26,8 +26,10 @@ locals {
 # [실버 추가]
 locals {
   silver_kinesis_stream_name = "${var.project_name}-silver-kinesis"
+  silver_firehose_name       = "${var.project_name}-silver-firehose"
 }
 
 locals {
   rejected_kinesis_stream_name = "${var.project_name}-rejected-kinesis"
+  rejected_firehose_name       = "${var.project_name}-rejected-firehose"
 }

@@ -11,3 +11,29 @@ resource "aws_kinesis_stream" "silver" {
   # kinesis -> firehose로 전송하는 데이터가 전송 안되었다면 언제까지 보관할 것인가?
   retention_period = var.silver_kinesis_retention_hour
 }
+
+# 실버레이어 단계에서 정상 데이터가 흘러가는 kinesis에 연동되는 firehose 구성
+resource "aws_kinesis_firehose_delivery_stream" "silver" {
+  destination = "extended_s3"
+
+  name = local.silver_firehose_name
+
+  kinesis_source_configuration {
+    kinesis_stream_arn = aws_kinesis_stream.logs.arn
+    role_arn = aws_iam_role.firehose_role.arn
+  }
+
+  extended_s3_configuration {
+    bucket_arn = aws_s3_bucket.data.arn
+    role_arn = aws_iam_role.firehose_role.arn
+    buffering_size     = var.firhose_buffer_size
+    buffering_interval = var.firhose_buffer_interval
+    compression_format = "GZIP"
+    custom_time_zone = "Asia/Seoul"
+    prefix = "bronze/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
+    error_output_prefix = "error/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
+  }
+  depends_on = [
+    aws_iam_role_policy.firehose
+  ]
+}
