@@ -12,7 +12,33 @@ resource "aws_glue_catalog_table" "silver" {
   database_name     = aws_glue_catalog_database.silver.name
   table_type        = "EXTERNAL_TABLE" # 테이블의 원데이터는 => s3 => 외부에 존재함
   # 2. 파라미터 지정
-  parameters        = {}
+  parameters        = {
+    # 실 데이터가 glue 외부에 있다는 설정
+    EXTERNAL              = "TRUE"
+    # parquet 압축 형식으로 지정 SNAPPY : 빠른 속도에 초점
+    "parquet.compression" = "SNAPPY"
+    # 파티션을 활성화 하겠다, 파티션되어서 데이터는 저장 되어 있다
+    "projection.enabled"  = "true"
+
+    # 파티션 정보 year, month, day, hour => 타입, 값 범위 지정
+    "projection.year.type"  = "integer"
+    "projection.year.range" = "2026,2040"
+
+    "projection.month.type"   = "integer"
+    "projection.month.range"  = "1,12"
+    "projection.month.digits" = "2"
+
+    "projection.day.type"   = "integer"
+    "projection.day.range"  = "1,31"
+    "projection.day.digits" = "2"
+
+    "projection.hour.type"   = "integer"
+    "projection.hour.range"  = "0,23"
+    "projection.hour.digits" = "2"
+
+    # 파티션 s3 경로 규칙 => ${year}를 통째로 전달하기 위해서 $를 다시 붙임 $${year}
+    "storage.location.template" = "s3://${aws_s3_bucket.data.bucket}/silver/year=$${year}/month=$${month}/day=$${day}/hour=$${hour}"
+  }
   # 3. 실제 데이터의 위치, 형식, 스키마 등등 정보 세팅
   storage_descriptor {}
   # 4. 키 설정 (파티션의로 데이터가 배치 => year, month, day, hour => 열검색 사용 적절 구성)
